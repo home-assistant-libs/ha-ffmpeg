@@ -48,7 +48,6 @@ class ImageFrame(HAFFmpeg):
 
         except (asyncio.TimeoutError, ValueError):
             _LOGGER.warning("Timeout reading image.")
-            self.kill()
             return None
 
         finally:
@@ -84,7 +83,6 @@ class FFVersion(HAFFmpeg):
 
         except (asyncio.TimeoutError, ValueError):
             _LOGGER.warning("Timeout reading stdout.")
-            self.kill()
 
         finally:
             await self.close(0)
